@@ -1,65 +1,130 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail, Download } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+const projects = [
+  {
+    title: "AI Multi‑Agent System",
+    tech: "Python • LangChain • FastAPI • Redis",
+    desc: "Built 3 AI agents (Classifier, JSON, Email Parser) sharing memory to automate workflows.",
+    link: "https://github.com/yourgithub"
+  },
+  {
+    title: "Gardening Tips App",
+    tech: "Flutter • UI/UX",
+    desc: "Search, dark/light mode, multi‑screen tips with rich images.",
+    link: "https://github.com/yourgithub"
+  },
+  {
+    title: "Power BI Dashboard",
+    tech: "Power BI • Data Analytics",
+    desc: "Interactive dashboards & KPI visualisation using real datasets.",
+    link: "https://github.com/yourgithub"
+  },
+  {
+    title: "Book Finder App",
+    tech: "Flutter • API Integration",
+    desc: "Search books, view details with responsive UI.",
+    link: "https://github.com/yourgithub"
+  },
+];
+
+export default function Portfolio() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="bg-slate-950 text-white min-h-screen font-sans">
+      {/* HERO */}
+      <section className="max-w-6xl mx-auto px-6 py-24 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-5xl md:text-6xl font-bold"
+        >
+          Suryansh Salaria
+        </motion.h1>
+        <p className="text-xl mt-6 text-slate-300">
+          AI & Data Science Engineer • Flutter Developer
+        </p>
+        <p className="max-w-2xl mx-auto mt-6 text-slate-400">
+          Final year B.Tech student passionate about AI agents, mobile apps &
+          data-driven solutions.
+        </p>
+
+        <div className="flex justify-center gap-4 mt-10 flex-wrap">
+          <div className="flex justify-center gap-4 mt-10 flex-wrap">
+  <a href="https://github.com/Suryanshu02" target="_blank">
+    <Button className="rounded-2xl"><Github className="mr-2"/>GitHub</Button>
+  </a>
+
+  <a href="https://www.linkedin.com/in/suryansh02salaria" target="_blank">
+    <Button className="rounded-2xl"><Linkedin className="mr-2"/>LinkedIn</Button>
+  </a>
+
+  <a href="mailto:salariasuryansh@gmail.com">
+    <Button className="rounded-2xl"><Mail className="mr-2"/>Contact</Button>
+  </a>
+
+  <a href="/resume.pdf" target="_blank">
+    <Button className="rounded-2xl"><Download className="mr-2"/>Resume</Button>
+  </a>
+</div>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* SKILLS */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <h2 className="text-3xl font-bold mb-10 text-center">Skills</h2>
+        <div className="grid md:grid-cols-4 gap-6">
+          {[
+            ["Python","SQL","Dart","Java"],
+            ["Machine Learning","Deep Learning","NLP","Computer Vision"],
+            ["Power BI","Pandas","FastAPI","Git"],
+            ["Flutter","Firebase","UI/UX","API Integration"]
+          ].map((group,i)=> (
+            <Card key={i} className="bg-slate-900 border-slate-800">
+              <CardContent className="p-6 space-y-2">
+                {group.map(skill => (
+                  <p key={skill} className="text-slate-300">• {skill}</p>
+                ))}
+              </CardContent>
+            </Card>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {/* PROJECTS */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <h2 className="text-3xl font-bold mb-10 text-center">Projects</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          {projects.map((p,i)=> (
+            <motion.div key={i} whileHover={{ scale:1.03 }}>
+              <Card className="bg-slate-900 border-slate-800 h-full">
+                <CardContent className="p-6">
+                  <h3 className="text-2xl font-semibold">{p.title}</h3>
+                  <p className="text-sm text-slate-400 mt-2">{p.tech}</p>
+                  <p className="mt-4 text-slate-300">{p.desc}</p>
+                  <Button className="mt-6 rounded-2xl">View Project</Button>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section className="text-center py-20">
+        <h2 className="text-3xl font-bold">Let's Connect</h2>
+        <p className="text-slate-400 mt-4">Open to internships & full‑time roles</p>
+        <Button className="mt-8 rounded-2xl">Email Me</Button>
+      </section>
+
+      <footer className="text-center py-6 text-slate-500 text-sm">
+        © 2026 Suryansh Salaria
+      </footer>
     </div>
   );
 }
